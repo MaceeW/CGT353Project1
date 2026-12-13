@@ -1,0 +1,214 @@
+@charset "utf-8";
+
+/* Slide-out Contact & Reading List Drawer */
+#contactForm {
+    width: 400px;
+    height: 320px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 10pt;
+    font-weight: normal;
+    position: absolute;
+    top: 250px;
+    right: -400px;
+    background-color: #0e103d;
+    color: #f2d7ee;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+    z-index: 110;
+}
+
+#contactClose {
+    position: relative;
+    text-align: center;
+    width: 20px;
+    height: 20px;
+    line-height: 18px;
+    left: 365px;
+    top: 10px;
+    color: #f2d7ee;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 0;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#contactClose:hover,
+#contactClose:focus {
+    background-color: #a5668b;
+    color: #0e103d;
+    outline: none;
+}
+
+#contactAddress {
+    position: relative;
+    width: 340px;
+    left: 30px;
+    top: 0px;
+    padding: 5px;
+    color: #f2d7ee;
+    line-height: 1.5;
+}
+
+#contactAddress strong {
+    color: #d3bcc0;
+    font-size: 11pt;
+    display: block;
+    margin-bottom: 4px;
+}
+
+#contactAddress small {
+    color: #d3bcc0;
+}
+
+#contactAddress ul {
+    margin: 6px 0;
+    padding-left: 20px;
+    font-size: 9pt;
+    color: #d3bcc0;
+}
+
+/* Slide-out tab sticking out on the right edge */
+#contact {
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    text-align: center;
+    padding-top: 17px;
+    padding-bottom: 0px;
+    padding-left: 3px;
+    padding-right: 3px;
+    position: absolute;
+    top: 350px;
+    right: -42px;
+    border-radius: 0;
+    background-color: #a5668b;
+    color: #0e103d;
+    width: 105px;
+    height: 26px;
+    margin: 0;
+    z-index: 100;
+    cursor: pointer;
+    box-shadow: none;
+    transition: background-color 0.2s ease;
+}
+
+#contact span {
+    padding: 0;
+    margin: 0;
+    position: relative;
+    top: -8px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+#contact:hover,
+#contact:focus {
+    background-color: #69306d;
+    color: #0e103d;
+    outline: 2px solid #69306d;
+    outline-offset: 1px;
+}
+
+/* Fixed class added on scroll / toggle */
+#contact.fixed,
+#contactForm.fixed {
+    position: fixed;
+}
+
+.rotate {
+    transform: rotate(-90deg);
+}
+
+/* Index-page opening announcement */
+#promoShade {
+    background: rgba(14, 16, 61, 0.78);
+    inset: 0;
+    position: fixed;
+    z-index: 1200;
+}
+
+body.promo-open {
+    overflow: hidden;
+}
+
+#promoBanner {
+    background-color: #0e103d;
+    border: 1px solid #a5668b;
+    border-radius: 0;
+    box-shadow: none;
+    color: #f2d7ee;
+    font-family: "DM Sans", sans-serif;
+    left: 50%;
+    margin: 0;
+    max-width: 560px;
+    padding: 42px;
+    position: fixed;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100% - 40px);
+    z-index: 1201;
+}
+
+#promoBanner h2 {
+    color: #f2d7ee;
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    font-weight: 400;
+    line-height: 1;
+    margin: 0 0 14px;
+}
+
+#promoBanner strong {
+    color: #d3bcc0;
+}
+
+#promoBanner > p:not(.eyebrow) {
+    color: #d3bcc0;
+    margin: 0 0 24px;
+}
+
+#closeAd {
+    background-color: #a5668b;
+    border: 0;
+    border-radius: 0;
+    color: #0e103d;
+    cursor: pointer;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 0.06em;
+    padding: 12px 16px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+#closeAd:hover {
+    background-color: #d3bcc0;
+    color: #0e103d;
+}
+
+#closeAd:focus-visible {
+    outline: 2px solid #f2d7ee;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    #promoBanner {
+        padding: 30px 24px;
+    }
+
+    #contactForm {
+        width: 300px;
+        right: -300px;
+    }
+    #contactClose {
+        left: 265px;
+    }
+    #contactAddress {
+        width: 250px;
+        left: 20px;
+    }
+}

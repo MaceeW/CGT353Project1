@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dog-Ears Bookshop</title>
+    <link rel="stylesheet" href="css/navigation.css" media="screen">
+    <link rel="stylesheet" href="css/fixed.css" media="screen">
+    <link rel="stylesheet" href="css/styles.css" media="screen">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+</script>
+    <script>
+        $(document).ready(function(){
+            var menuButton = $("#menuButton");
+            var assignmentNav = $("#assignmentNav");
+
+            menuButton.on("click", function(){
+                var isExpanded = menuButton.attr("aria-expanded") === "true";
+
+                if (isExpanded) {
+                    assignmentNav.removeClass("open");
+                    menuButton.attr("aria-expanded", "false");
+                    assignmentNav.attr("aria-hidden", "true");
+                } else {
+                    assignmentNav.addClass("open");
+                    menuButton.attr("aria-expanded", "true");
+                    assignmentNav.attr("aria-hidden", "false");
+                }
+            });
+
+            $(document).on("keydown", function(e){
+                if (e.key === "Escape" && menuButton.attr("aria-expanded") === "true") {
+                    assignmentNav.removeClass("open");
+                    menuButton.attr("aria-expanded", "false");
+                    assignmentNav.attr("aria-hidden", "true");
+                    menuButton.focus();
+                }
+            });
+
+            $(document).on("click", function(e){
+                if (!$(e.target).closest("#menuContainer").length && menuButton.attr("aria-expanded") === "true") {
+                    assignmentNav.removeClass("open");
+                    menuButton.attr("aria-expanded", "false");
+                    assignmentNav.attr("aria-hidden", "true");
+                }
+            });
+        });
+    </script>
+    <script src="js/fixed.js" defer></script>
+    <script src="js/slider-interaction.js" defer></script>
+    <script src="js/showcase-navigation.js" defer></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function(){
+            var urlParams = new URLSearchParams(window.location.search);
+            var itemParam = parseInt(urlParams.get("item"), 10);
+            var sourceImages = Array.from(document.querySelectorAll("div.image_wrapper img"));
+            var selectedItem = !isNaN(itemParam) && itemParam >= 1 && itemParam <= sourceImages.length
+                ? itemParam
+                : 1;
+            var otherWorks = {
+                1: [
+                    ["Words of Radiance", "images/BrandonSanderson/WordsofRadiance.jpg", "Shallan Davar investigates the secrets of the Shattered Plains while Kaladin confronts the legacy of the Knights Radiant. Their paths converge as an ancient enemy returns."],
+                    ["Oathbringer", "images/BrandonSanderson/Oathbringer.jpg", "Dalinar Kholin seeks to unite the kingdoms of Roshar against a renewed threat. Visions of his violent past challenge his effort to build a better future."],
+                    ["Rhythm of War", "images/BrandonSanderson/RythymOfWar.jpg", "As the conflict on Roshar intensifies, Navani Kholin leads a struggle of discovery while Kaladin and Shallan face dangers that test their resolve."],
+                    ["Wind and Truth", "images/BrandonSanderson/WindAndTruth.jpg", "The Stormlight Archive reaches a turning point as Dalinar prepares for a contest that could determine Roshar's future, while the other characters face their own urgent trials."]
+                ],
+                2: [
+                    ["A Day of Fallen Night", "images/SamanthaShannon/ADayofFallenNight.jpg", "Set centuries before The Priory of the Orange Tree, this prequel follows characters across Inys, the East, and the South as a rising threat tests their worlds."],
+                    ["Among the Burning Flowers", "images/SamanthaShannon/AmongtheBurningFlowers.jpg", "This short prequel returns to the world of The Priory of the Orange Tree, following events in Inys as danger gathers around the kingdom."]
+                ],
+                3: [
+                    ["The Hobbit", "images/J.R.R.Tolkien/TheHobbit.jpg", "Bilbo Baggins leaves the Shire with a band of dwarves to reclaim their home and treasure from the dragon Smaug. The unexpected journey leads him to a mysterious ring."],
+                    ["The Two Towers", "images/J.R.R.Tolkien/TheTwoTowers.jpg", "After the Fellowship is broken, its members pursue separate paths. Frodo and Sam continue toward Mordor, while their companions become involved in the struggle for Rohan."],
+                    ["The Return of the King", "images/J.R.R.Tolkien/TheReturnoftheKing.jpg", "The final volume follows the last stages of the quest to destroy the One Ring alongside the war for Middle-earth, as Aragorn prepares to claim his place as king."]
+                ],
+                4: [
+                    ["Dune Messiah", "images/FrankHerbert/DuneMessiah.jpg", "Emperor Paul Atreides faces political conspiracies and the consequences of the religious movement built around him, while trying to see a path through the future."],
+                    ["Children of Dune", "images/FrankHerbert/ChildrenofDune.jpg", "Paul's children, Leto and Ghanima, grow up amid competing factions on Arrakis. Leto confronts a dangerous transformation that may shape humanity's destiny."],
+                    ["God Emperor of Dune", "images/FrankHerbert/GodEmperorofDune.jpg", "Thousands of years later, the transformed Leto II rules as a near-immortal emperor. His harsh peace conceals a long-term plan for the survival of humankind."]
+                ],
+                5: [
+                    ["Last Night in Montreal", "images/EmilySt.John/LastNightinMontreal.jpg", "When Lilia disappears with an old companion, the people connected to her search for answers about her past and their own relationships to home and memory."],
+                    ["The Singer's Gun", "images/EmilySt.John/TheSinger'sGun.jpg", "Anton Waker becomes entangled in his family's document-forging business. A new relationship and an unexpected choice force him to reckon with the life he has accepted."]
+                ],
+                6: [
+                    ["The Picture of Dorian Gray (Alternate Edition)", "images/OscarWilde/Dorian2.jpg", "This alternate edition presents Oscar Wilde's novel of Dorian Gray, whose portrait bears the marks of his choices while he remains outwardly young."],
+                    ["Dorian: A Sequel", "images/OscarWilde/DorianASequel.jpg", "A continuation inspired by Wilde's classic, imagining the consequences of Dorian Gray's story and the lasting pull of beauty, secrecy, and moral responsibility."]
+                ],
+                7: [
+                    ["Jane Eyre (Alternate Edition)", "images/CharlotteBrontë/Jane2.jpg", "This alternate edition follows Jane from a difficult childhood to her work as a governess at Thornfield Hall, where her growing love for Mr. Rochester meets hidden truths."],
+                    ["Jane Eyre (Illustrated Edition)", "images/CharlotteBrontë/Jane3.jpg", "Charlotte Brontë's coming-of-age novel follows Jane's search for independence, belonging, and love, presented here in an illustrated edition."]
+                ],
+                8: [
+                    ["The Girl in the Tower", "images/KatherineArden/TheGirlintheTower.jpg", "Vasya escapes an unwanted marriage by disguising herself as a boy and riding across medieval Rus. Her travels bring her into political danger and a growing supernatural conflict."],
+                    ["The Winter of the Witch", "images/KatherineArden/TheWinteroftheWitch.jpg", "After being accused of witchcraft, Vasya faces a city in turmoil and an approaching darkness. She must draw on her courage and unusual gifts to protect those she loves."]
+                ],
+                9: [
+                    ["The Wise Man's Fear", "images/PatrickRothfuss/TheWiseMan'sFear.jpg", "Kvothe continues recounting his life, traveling beyond the University to seek knowledge, face new dangers, and pursue the stories surrounding his growing reputation."],
+                    ["The Narrow Road Between Desires", "images/PatrickRothfuss/TheNarrowRoad.jpg", "Over the course of a single day, Bast moves through the town of Newarre on a series of errands and bargains that reveal his playful, perilous nature."],
+                    ["The Name of the Wind (Illustrated Edition)", "images/PatrickRothfuss/WizarthenameofTheWind.jpg", "This illustrated edition retells Kvothe's early life: his childhood among traveling performers, his years of hardship, and his pursuit of learning at the University."]
+                ],
+                10: [
+                    ["The Fall of Hyperion", "images/DanSimmons/TheFallofHyperion.jpg", "As the Hegemony's war with the Ousters grows, the pilgrims' journeys converge around the Shrike and the fate of the far-reaching human worlds."],
+                    ["Endymion", "images/DanSimmons/Endymion.jpg", "Centuries after the events of Hyperion, Raul Endymion is drawn into a pursuit across the galaxy alongside Aenea, a mysterious girl with a pivotal destiny."],
+                    ["The Rise of Endymion", "images/DanSimmons/TheRiseofEndymion.jpg", "Raul and Aenea's journey continues as they challenge the power of the Pax and uncover the cost of the new order spreading across human space."]
+                ]
+            };
+            var selectedBook = sourceImages[selectedItem - 1];
+            var author = selectedBook.getAttribute("data-author");
+            var authorFolder = selectedBook.getAttribute("data-author-folder");
+            var authorWorks = otherWorks[selectedItem];
+
+            if (!authorFolder || !authorWorks || !selectedBook.getAttribute("data-book-cover")) {
+                throw new Error("The selected book is missing its author showcase metadata.");
+            }
+
+            var slides = [{
+                title: selectedBook.getAttribute("data-title"),
+                author: author,
+                description: selectedBook.getAttribute("data-description"),
+                src: "images/" + authorFolder + "/" + selectedBook.getAttribute("data-book-cover")
+            }];
+
+            authorWorks.forEach(function(work){
+                if (!work[1].startsWith("images/" + authorFolder + "/")) {
+                    throw new Error("Showcase images must come from the selected author's folder.");
+                }
+
+                if (!work[2]) {
+                    throw new Error("A description is required for every author showcase slide.");
+                }
+
+                slides.push({
+                    title: work[0],
+                    author: author,
+                    description: work[2],
+                    src: work[1]
+                });
+            });
+
+            var container = document.querySelector("#container");
+            var imageWrapper = document.querySelector("div.image_wrapper");
+            var nav = document.querySelector("ul.nav");
+            var preview = nav.querySelector("li.preview");
+            var images = [];
+            var counter = 1;
+            var sliderHeading = document.querySelector("#sliderHeading");
+            var previewImage = document.querySelector("#previewImage");
+            var previousButton = document.querySelector("button.prev");
+            var nextButton = document.querySelector("button.next");
+            var captionTitle = document.querySelector("#captionTitle");
+            var captionAuthor = document.querySelector("#captionAuthor");
+            var captionDescription = document.querySelector("#captionDescription");
+            var slideStatus = document.querySelector("#slideStatus");
+            var numberOfImages = slides.length;
+
+            imageWrapper.replaceChildren();
+            nav.replaceChildren();
+            slides.forEach(function(slide, index){
+                var image = document.createElement("img");
+                image.id = "pic" + (index + 1);
+                image.src = slide.src;
+                image.alt = "Book cover for " + slide.title;
+                image.classList.add("book-cover-slide");
+                image.setAttribute("data-title", slide.title);
+                image.setAttribute("data-author", slide.author);
+                image.setAttribute("data-description", slide.description);
+                imageWrapper.appendChild(image);
+                images.push(image);
+
+                var navItem = document.createElement("li");
+                navItem.id = "nav" + (index + 1);
+                var button = document.createElement("button");
+                button.type = "button";
+                button.className = "thumbnav";
+                button.setAttribute("data-image", String(index + 1));
+                button.setAttribute("data-thumbnail", slide.src);
+                button.setAttribute("aria-label", "Display " + slide.title);
+                button.setAttribute("aria-pressed", "false");
+                var number = document.createElement("span");
+                number.textContent = String(index + 1);
+                button.appendChild(number);
+                navItem.appendChild(button);
+                nav.appendChild(navItem);
+            });
+            nav.appendChild(preview);
+
+            var navItems = document.querySelectorAll("ul.nav > li:not(.preview)");
+            var thumbnav = document.querySelectorAll("button.thumbnav");
+            previewImage.setAttribute("src", slides[0].src);
+            sliderHeading.textContent = "More by " + author;
+            document.title = selectedBook.getAttribute("data-title") + " | Dog-Ears Bookshop";
+
+            function displayImage(imgNum)
+            {
+                if (imgNum > numberOfImages) {
+                    imgNum = 1;
+                } else if (imgNum < 1) {
+                    imgNum = numberOfImages;
+                }
+                counter = imgNum;
+
+                var move = (counter - 1) * 100;
+                imageWrapper.style.transform = "translateX(-" + move + "%)";
+
+                navItems.forEach(function(navItem){
+                    navItem.classList.remove("selected");
+                });
+
+                thumbnav.forEach(function(button){
+                    button.setAttribute("aria-pressed", "false");
+                });
+
+                var activeNav = document.querySelector("#nav" + counter);
+                if (activeNav) {
+                    activeNav.classList.add("selected");
+                }
+
+                if (thumbnav[counter - 1]) {
+                    thumbnav[counter - 1].setAttribute("aria-pressed", "true");
+                }
+
+                if (images[counter - 1]) {
+                    captionTitle.textContent = images[counter - 1].getAttribute("data-title");
+                    captionAuthor.textContent = images[counter - 1].getAttribute("data-author");
+                    captionDescription.textContent = images[counter - 1].getAttribute("data-description");
+                }
+
+                slideStatus.textContent = "Showcase " + counter + " of " + numberOfImages;
+            }
+
+            function displayThumbnail(button)
+            {
+                var thumbnail = button.getAttribute("data-thumbnail");
+                previewImage.setAttribute("src", thumbnail);
+
+                var buttonPosition = button.getBoundingClientRect();
+                var navPosition = document.querySelector("ul.nav").getBoundingClientRect();
+                var previewLeft =
+                    (buttonPosition.left - navPosition.left) +
+                    (buttonPosition.width / 2) -
+                    (preview.offsetWidth / 2);
+
+                preview.style.left = previewLeft + "px";
+                preview.classList.add("show");
+                preview.setAttribute("aria-hidden", "false");
+            }
+
+            function hideThumbnail()
+            {
+                preview.classList.remove("show");
+                preview.setAttribute("aria-hidden", "true");
+            }
+
+            function moveSlider(step)
+            {
+                counter += step;
+                displayImage(counter);
+            }
+
+            thumbnav.forEach(function(button){
+                button.addEventListener("click", function(){
+                    var imgNum = Number(this.getAttribute("data-image"));
+                    displayImage(imgNum);
+                    this.focus();
+                    displayThumbnail(this);
+                });
+
+                button.addEventListener("mouseenter", function(){
+                    displayThumbnail(this);
+                });
+
+                button.addEventListener("mouseleave", hideThumbnail);
+                button.addEventListener("focus", function(){
+                    displayThumbnail(this);
+                });
+                button.addEventListener("blur", hideThumbnail);
+            });
+
+            nextButton.addEventListener("click", function(){
+                moveSlider(1);
+            });
+
+            previousButton.addEventListener("click", function(){
+                moveSlider(-1);
+            });
+
+            function handleArrowKeys(event)
+            {
+                if (event.key === "ArrowLeft") {
+                    event.preventDefault();
+                    moveSlider(-1);
+                } else if (event.key === "ArrowRight") {
+                    event.preventDefault();
+                    moveSlider(1);
+                }
+            }
+
+            container.addEventListener("keydown", handleArrowKeys);
+            window.enableSliderSwipe(document.querySelector(".slider_window"), moveSlider);
+
+            window.addEventListener("keydown", function(event){
+                if (event.defaultPrevented ||
+                    (document.activeElement !== document.body &&
+                        document.activeElement !== document.documentElement)) {
+                    return;
+                }
+
+                if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                    event.preventDefault();
+                    moveSlider(event.key === "ArrowLeft" ? -1 : 1);
+                }
+            });
+
+            displayImage(counter);
+        });
+    </script>
+</head>
+
+<body>
+    <div id="menuContainer">
+        <button type="button" id="menuButton" aria-expanded="false" aria-controls="assignmentNav">
+            Assignment Menu
+        </button>
+
+        <nav id="assignmentNav" aria-label="Assignment Pages" aria-hidden="true">
+            <a href="index.html">Book Carousel</a>
+            <a href="bookshelf.html">Bookshelf</a>
+            <label class="author-showcase-label">
+                <span class="visually-hidden">Choose an author showcase</span>
+                <select class="author-showcase-select" aria-label="Choose an author showcase">
+                    <option value="">Author Showcases</option>
+                    <option value="1">Brandon Sanderson</option>
+                    <option value="2">Samantha Shannon</option>
+                    <option value="3">J. R. R. Tolkien</option>
+                    <option value="4">Frank Herbert</option>
+                    <option value="5">Emily St. John Mandel</option>
+                    <option value="6">Oscar Wilde</option>
+                    <option value="7">Charlotte Brontë</option>
+                    <option value="8">Katherine Arden</option>
+                    <option value="9">Patrick Rothfuss</option>
+                    <option value="10">Dan Simmons</option>
+                </select>
+            </label>
+            <a href="readme.html">Read Me</a>
+        </nav>
+    </div>
+    <!-- End Assignment Navigation -->
+
+    <div id="contact" tabindex="0" role="button" aria-expanded="false" aria-controls="contactForm" aria-label="Toggle About The Shop and Bookshop Inquiry Desk">
+        <span>About The Shop</span>
+    </div>
+
+    <div id="contactForm" aria-label="About the shop and curator contact details">
+        <div id="contactClose" role="button" tabindex="0" aria-label="Close About The Shop drawer">X</div>
+        <div id="contactAddress">
+            <strong>Dog-Ears Bookshop</strong>
+            Curator: Macee Weisenburger<br>
+            Email: meweisen@purdue.edu<br>
+            Desk: (765) 494-4600<br>&nbsp;<br>
+            Purdue University, West Lafayette, IN 47907<br>&nbsp;<br>
+            <small>Use arrow keys or dot controls to inspect all 6 collector showcases.</small>
+        </div>
+    </div>
+    <!-- End Fixed Slide-Out Drawer -->
+
+    <div id="page">
+
+        <header>
+            <h1>Dog-Ears Bookshop</h1>
+
+            <nav id="siteNav" aria-label="Main Bookshop Navigation">
+                <a href="index.html">Book Carousel</a>
+                <a href="bookshelf.html">Bookshelf</a>
+                <label class="author-showcase-label">
+                    <span class="visually-hidden">Choose an author showcase</span>
+                    <select class="author-showcase-select" aria-label="Choose an author showcase">
+                        <option value="">Author Showcases</option>
+                        <option value="1">Brandon Sanderson</option>
+                        <option value="2">Samantha Shannon</option>
+                        <option value="3">J. R. R. Tolkien</option>
+                        <option value="4">Frank Herbert</option>
+                        <option value="5">Emily St. John Mandel</option>
+                        <option value="6">Oscar Wilde</option>
+                        <option value="7">Charlotte Brontë</option>
+                        <option value="8">Katherine Arden</option>
+                        <option value="9">Patrick Rothfuss</option>
+                        <option value="10">Dan Simmons</option>
+                    </select>
+                </label>
+                <a href="readme.html">Read Me</a>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <div id="mainContent">
+
+            <!-- Showcase Intro Section -->
+            <section class="intro-section showcase-intro" aria-labelledby="sliderHeading">
+                <h2 id="sliderHeading">Ten books</h2>
+                <p>
+                    Start with the selected book, then browse more works by its author using the arrows, keyboard, or click and drag.
+                </p>
+            </section>
+
+            <div id="container" class="container" tabindex="0"
+                 aria-label="First Edition and Collector Showcases slider. Use the left and right arrow keys to change images.">
+
+                <!-- Slider Window and Flexible Image Wrapper -->
+                <div class="slider_window">
+                    <div class="image_wrapper">
+                        <img id="pic1" src="images/BrandonSanderson/slide1.jpg"
+                             alt="Illustration for The Way of Kings"
+                             data-author-folder="BrandonSanderson"
+                             data-book-cover="slide1.jpg"
+                             data-title="The Way of Kings"
+                             data-author="Brandon Sanderson"
+                             data-description="From #1 New York Times bestselling author Brandon Sanderson, The Way of Kings, Book One of the Stormlight Archive begins an incredible new saga of epic proportion. Roshar is a world of stone and storms. Uncanny tempests of incredible power sweep across the rocky terrain so frequently that they have shaped ecology and civilization alike. Animals hide in shells, trees pull in branches, and grass retracts into the soilless ground. Cities are built only where the topography offers shelter. It has been centuries since the fall of the ten consecrated orders known as the Knights Radiant, but their Shardblades and Shardplate remain: mystical swords and suits of armor that transform ordinary men into near-invincible warriors. Men trade kingdoms for Shardblades. Wars were fought for them, and won by them.
+                             One such war rages on a ruined landscape called the Shattered Plains. There, Kaladin, who traded his medical apprenticeship for a spear to protect his little brother, has been reduced to slavery. In a war that makes no sense, where ten armies fight separately against a single foe, he struggles to save his men and to fathom the leaders who consider them expendable. Brightlord Dalinar Kholin commands one of those other armies. Like his brother, the late king, he is fascinated by an ancient text called The Way of Kings. Troubled by over-powering visions of ancient times and the Knights Radiant, he has begun to doubt his own sanity.
+                             Across the ocean, an untried young woman named Shallan seeks to train under an eminent scholar and notorious heretic, Dalinar's niece, Jasnah. Though she genuinely loves learning, Shallan's motives are less than pure. As she plans a daring theft, her research for Jasnah hints at secrets of the Knights Radiant and the true cause of the war. The result of over ten years of planning, writing, and world-building, The Way of Kings is but the opening movement of the Stormlight Archive, a bold masterpiece in the making.
+                             Speak again the ancient oaths: 
+                             Life before death.
+                             Strength before weakness.
+                             Journey before Destination.
+                             and return to men the Shards they once bore.
+                             The Knights Radiant must stand again.">
+
+                        <img id="pic2" src="images/SamanthaShannon/slide2.jpg"
+                             alt="Illustration for The Priory of the Orange Tree"
+                             data-author-folder="SamanthaShannon"
+                             data-book-cover="slide2.jpg"
+                             data-title="The Priory of the Orange Tree"
+                             data-author="Samantha Shannon"
+                             data-description="A world divided. A queendom without an heir. An ancient enemy awakens.&#10;The House of Berethnet has ruled Inys for a thousand years. Still unwed, Queen Sabran the Ninth must conceive a daughter to protect her realm from destruction – but assassins are getting closer to her door.&#10;Ead Duryan is an outsider at court. Though she has risen to the position of lady-in-waiting, she is loyal to a hidden society of mages. Ead keeps a watchful eye on Sabran, secretly protecting her with forbidden magic.&#10;Across the dark sea, Tané has trained to be a dragonrider since she was a child, but is forced to make a choice that could see her life unravel.&#10;Meanwhile, the divided East and West refuse to parley, and forces of chaos are rising from their sleep.">
+
+                        <img id="pic3" src="images/J.R.R.Tolkien/slide3.jpg"
+                             alt="Illustration for The Fellowship of the Ring"
+                             data-author-folder="J.R.R.Tolkien"
+                             data-book-cover="slide3.jpg"
+                             data-title="The Fellowship of the Ring"
+                             data-author="J. R. R. Tolkien"
+                             data-description="Sauron, the Dark Lord, has gathered to him all the Rings of Power – the means by which he intends to rule Middle-earth. All he lacks in his plans for dominion is the One Ring – the ring that rules them all – which has fallen into the hands of the hobbit, Bilbo Baggins.&#10;In a sleepy village in the Shire, young Frodo Baggins finds himself faced with an immense task, as his elderly cousin Bilbo entrusts the Ring to his care. Frodo must leave his home and make a perilous journey across Middle-earth to the Cracks of Doom, there to destroy the Ring and foil the Dark Lord in his evil purpose.">
+
+                        <img id="pic4" src="images/FrankHerbert/slide4.jpg"
+                             alt="Illustration for Dune"
+                             data-author-folder="FrankHerbert"
+                             data-book-cover="slide4.jpg"
+                             data-title="Dune"
+                             data-author="Frank Herbert"
+                             data-description="Set on the desert planet Arrakis, Dune is the story of the boy Paul Atreides, heir to a noble family tasked with ruling an inhospitable world where the only thing of value is the “spice” melange, a drug capable of extending life and enhancing consciousness. Coveted across the known universe, melange is a prize worth killing for...&#10;When House Atreides is betrayed, the destruction of Paul’s family will set the boy on a journey toward a destiny greater than he could ever have imagined. And as he evolves into the mysterious man known as Muad’Dib, he will bring to fruition humankind’s most ancient and unattainable dream.">
+
+                        <img id="pic5" src="images/EmilySt.John/slide5.jpg"
+                             alt="Illustration for Station Eleven"
+                             data-author-folder="EmilySt.John"
+                             data-book-cover="slide5.jpg"
+                             data-title="Station Eleven"
+                             data-author="Emily St. John Mandel"
+                             data-description="An audacious, darkly glittering novel set in the eerie days of civilization’s collapse—the spellbinding story of a Hollywood star, his would-be savior, and a nomadic group of actors roaming the scattered outposts of the Great Lakes region, risking everything for art and humanity.&#10;Kirsten Raymonde will never forget the night Arthur Leander, the famous Hollywood actor, had a heart attack on stage during a production of King Lear. That was the night when a devastating flu pandemic arrived in the city, and within weeks, civilization as we know it came to an end.&#10;Twenty years later, Kirsten moves between the settlements of the altered world with a small troupe of actors and musicians. They call themselves The Traveling Symphony, and they have dedicated themselves to keeping the remnants of art and humanity alive. But when they arrive in St. Deborah by the Water, they encounter a violent prophet who will threaten the tiny band’s existence. And as the story takes off, moving back and forth in time, and vividly depicting life before and after the pandemic, the strange twist of fate that connects them all will be revealed.">
+
+                        <img id="pic6" src="images/OscarWilde/slide6.jpg"
+                             alt="Penguin Clothbound Classics cover art for The Picture of Dorian Gray"
+                             data-author-folder="OscarWilde"
+                             data-book-cover="slide6.jpg"
+                             data-title="The Picture of Dorian Gray"
+                             data-author="Oscar Wilde · Penguin Clothbound Classics"
+                             data-description="'The horror, whatever it was, had not yet entirely spoiled that marvellous beauty'&#10;Enthralled by his own exquisite portrait, Dorian Gray exchanges his soul for eternal youth and beauty. Influenced by his friend Lord Henry Wotton, he is drawn into a corrupt double life, indulging his desires in secret while remaining a gentleman in the eyes of polite society. Only his portrait bears the traces of his decadence. The Picture of Dorian Gray was a succès de scandale. Early readers were shocked by its hints at unspeakable sins, and the book was later used as evidence against Wilde at the Old Bailey in 1895.&#10;This definitive edition includes a selection of contemporary reviews condemning the novel's immorality, and the introduction to the first Penguin Classics edition by Peter Ackroyd.">
+
+                        <img id="pic7" src="images/CharlotteBrontë/slide7.jpg"
+                             alt="Illustration for Jane Eyre"
+                             data-author-folder="CharlotteBrontë"
+                             data-book-cover="slide7.jpg"
+                             data-title="Jane Eyre"
+                             data-author="Charlotte Brontë · Penguin Clothbound Classics"
+                             data-description="A gothic masterpiece of tempestuous passions and dark secrets, Charlotte Brontë's Jane Eyre is edited with an introduction and notes by Stevie Davis in Penguin Classics.&#10;Charlotte Brontë tells the story of orphaned Jane Eyre, who grows up in the home of her heartless aunt, enduring loneliness and cruelty. This troubled childhood strengthens Jane's natural independence and spirit - which prove necessary when she finds employment as a governess to the young ward of Byronic, brooding Mr Rochester. As her feelings for Rochester develop, Jane gradually uncovers Thornfield Hall's terrible secret, forcing her to make a choice. Should she stay with Rochester and live with the consequences, or follow her convictions - even if it means leaving the man she loves? A novel of intense power and intrigue, Jane Eyre dazzled readers with its passionate depiction of a woman's search for equality and freedom.">
+
+                        <img id="pic8" src="images/KatherineArden/slide8.jpg"
+                             alt="Illustration for The Bear and the Nightingale"
+                             data-author-folder="KatherineArden"
+                             data-book-cover="slide8.jpg"
+                             data-title="The Bear and the Nightingale"
+                             data-author="Katherine Arden"
+                             data-description="At the edge of the Russian wilderness, winter lasts most of the year and the snowdrifts grow taller than houses. But Vasilisa doesn't mind—she spends the winter nights huddled around the embers of a fire with her beloved siblings, listening to her nurse's fairy tales. Above all, she loves the chilling story of Frost, the blue-eyed winter demon, who appears in the frigid night to claim unwary souls. Wise Russians fear him, her nurse says, and honor the spirits of house and yard and forest that protect their homes from evil.&#10;After Vasilisa's mother dies, her father goes to Moscow and brings home a new wife. Fiercely devout, city-bred, Vasilisa's new stepmother forbids her family from honoring the household spirits. The family acquiesces, but Vasilisa is frightened, sensing that more hinges upon their rituals than anyone knows.&#10;And indeed, crops begin to fail, evil creatures of the forest creep nearer, and misfortune stalks the village. All the while, Vasilisa's stepmother grows ever harsher in her determination to groom her rebellious stepdaughter for either marriage or confinement in a convent.&#10;As danger circles, Vasilisa must defy even the people she loves and call on dangerous gifts she has long concealed—this, in order to protect her family from a threat that seems to have stepped from her nurse's most frightening tales.&#10;The Bear and the Nightingale is a magical debut novel from a gifted and gorgeous voice. It spins an irresistible spell as it announces the arrival of a singular talent.">
+                        <img id="pic9" src="images/PatrickRothfuss/slide9.jpg"
+                             alt="Showcase illustration for The Name of the Wind"
+                             data-author-folder="PatrickRothfuss"
+                             data-book-cover="slide9.jpg"
+                             data-title="The Name of the Wind"
+                             data-author="Patrick Rothfuss"
+                             data-description="Kvothe is a gifted musician and arcanist who has vanished from public life, keeping an inn under the name Kote. When a traveling chronicler recognizes him, Kvothe agrees to recount the events that made him a figure of legend. His story follows his childhood with the Edema Ruh, the loss that drives him from home, his struggle to survive alone in the city of Tarbean, and his hard-won admission to the University. There he studies sympathy and the mysteries of naming, forms friendships and rivalries, and pursues both knowledge and the truth behind the forces that shattered his family. The tale moves between the quiet present and the adventures that forged Kvothe's reputation, setting the stage for a larger story.">
+
+                        <img id="pic10" src="images/DanSimmons/slide10.jpg"
+                             alt="Showcase illustration for Hyperion"
+                             data-author-folder="DanSimmons"
+                             data-book-cover="slide10.jpg"
+                             data-title="Hyperion"
+                             data-author="Dan Simmons"
+                             data-description="In the far-future Hegemony, political tensions and looming conflict with the Ousters bring seven very different travelers together for a pilgrimage to the world of Hyperion. Their destination is the Time Tombs, mysterious structures moving backward through time, where the terrifying Shrike is said to wait. Each pilgrim has a personal connection to Hyperion and a reason for accepting the dangerous journey. As they travel, each recounts a story revealing the events that brought them there, while their intertwined histories expose secrets about the Shrike, the Hegemony, and the threat approaching humanity. The novel blends the pilgrims' individual tales into a larger mystery about fate, technology, and the future of civilization.">
+                    </div>
+                    <!-- Previous and Next Arrow Buttons-->
+                    <button type="button" class="prev" aria-label="Display previous showcase volume">
+                        &#10094;
+                    </button>
+                    <button type="button" class="next" aria-label="Display next showcase volume">
+                        &#10095;
+                    </button>
+                </div>
+
+                <!-- Dynamic Caption  -->
+                <div id="imageCaption" aria-live="polite">
+                    <h3 id="captionTitle">The Way of Kings</h3>
+                    <p id="captionAuthor" class="caption-author">Brandon Sanderson</p>
+                    <p id="captionDescription" class="caption-description">An epic fantasy of vast kingdoms, a carefully built magic system, and characters tested by impossible choices.</p>
+                </div>
+
+                <!-- Live Region for Screen Reader Announcements (Assign05) -->
+                <p id="slideStatus" aria-live="polite">
+                    Showcase 1 of 5
+                </p>
+
+                <!-- Thumbnail Dot Navigation with Tooltip Preview -->
+                <ul class="nav" aria-label="Select a showcase volume">
+                    <li id="nav1" class="selected">
+                        <button type="button" class="thumbnav"
+                                data-image="1"
+                                data-thumbnail="images/BrandonSanderson/slide1.jpg"
+                                aria-label="Display showcase 1: The Way of Kings"
+                                aria-pressed="true">
+                            <span>1</span>
+                        </button>
+                    </li>
+                    <li id="nav2">
+                        <button type="button" class="thumbnav"
+                                data-image="2"
+                                data-thumbnail="images/SamanthaShannon/slide2.jpg"
+                                aria-label="Display showcase 2: The Priory of the Orange Tree"
+                                aria-pressed="false">
+                            <span>2</span>
+                        </button>
+                    </li>
+                    <li id="nav3">
+                        <button type="button" class="thumbnav"
+                                data-image="3"
+                                data-thumbnail="images/J.R.R.Tolkien/slide3.jpg"
+                                aria-label="Display showcase 3: The Fellowship of the Ring"
+                                aria-pressed="false">
+                            <span>3</span>
+                        </button>
+                    </li>
+                    <li id="nav4">
+                        <button type="button" class="thumbnav"
+                                data-image="4"
+                                data-thumbnail="images/FrankHerbert/slide4.jpg"
+                                aria-label="Display showcase 4: Dune"
+                                aria-pressed="false">
+                            <span>4</span>
+                        </button>
+                    </li>
+                    <li id="nav5">
+                        <button type="button" class="thumbnav"
+                                data-image="5"
+                                data-thumbnail="images/EmilySt.John/slide5.jpg"
+                                aria-label="Display showcase 5: Station Eleven"
+                                aria-pressed="false">
+                            <span>5</span>
+                        </button>
+                    </li>
+                    <li id="nav6">
+                        <button type="button" class="thumbnav"
+                                data-image="6"
+                                data-thumbnail="images/OscarWilde/slide6.jpg"
+                                aria-label="Display showcase 6: The Picture of Dorian Gray"
+                                aria-pressed="false">
+                            <span>6</span>
+                        </button>
+                    </li>
+                    <li id="nav7">
+                        <button type="button" class="thumbnav"
+                                data-image="7"
+                                data-thumbnail="images/CharlotteBrontë/slide7.jpg"
+                                aria-label="Display showcase 7: Jane Eyre"
+                                aria-pressed="false">
+                            <span>7</span>
+                        </button>
+                    </li>
+                    <li id="nav8">
+                        <button type="button" class="thumbnav"
+                                data-image="8"
+                                data-thumbnail="images/KatherineArden/slide8.jpg"
+                                aria-label="Display showcase 8: The Bear and the Nightingale"
+                                aria-pressed="false">
+                            <span>8</span>
+                        </button>
+                    </li>
+                    <li id="nav9">
+                        <button type="button" class="thumbnav"
+                                data-image="9"
+                                data-thumbnail="images/PatrickRothfuss/slide9.jpg"
+                                aria-label="Display showcase 9: The Name of the Wind"
+                                aria-pressed="false">
+                            <span>9</span>
+                        </button>
+                    </li>
+                    <li id="nav10">
+                        <button type="button" class="thumbnav"
+                                data-image="10"
+                                data-thumbnail="images/DanSimmons/slide10.jpg"
+                                aria-label="Display showcase 10: Hyperion"
+                                aria-pressed="false">
+                            <span>10</span>
+                        </button>
+                    </li>
+
+                    <!-- Thumbnail Hover Preview Box (Assign05) -->
+                    <li class="preview" aria-hidden="true">
+                        <div class="preview_wrapper">
+                            <img id="previewImage" src="images/BrandonSanderson/slide1.jpg" alt="Showcase thumbnail preview">
+                        </div>
+                        <span class="triangle"></span>
+                    </li>
+                </ul>
+
+            </div>
+            <!-- End #container -->
+
+        </div>
+        <!-- End #mainContent -->
+
+    </div>
+    <!-- End #page -->
+
+</body>
+</html>

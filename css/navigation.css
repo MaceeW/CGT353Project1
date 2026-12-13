@@ -1,0 +1,241 @@
+@charset "utf-8";
+/* ==========================================================================
+   navigation.css
+   Consistent Assignment Navigation and Site Header Navigation
+   Directly adapted from Assign04, Assign05, and Assign06 navigation styles.
+   ========================================================================== */
+
+/* Assignment Menu Container (Fixed in top corner as in Assign04/Assign05/Assign06) */
+#menuContainer {
+    left: 20px;
+    position: fixed;
+    top: 20px;
+    width: 235px;
+    z-index: 1000;
+}
+
+#menuButton {
+    background-color: #0e103d;
+    border: 2px solid #a5668b;
+    border-radius: 0;
+    color: #f2d7ee;
+    cursor: pointer;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px 16px;
+    text-align: center;
+    width: 100%;
+    box-shadow: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#menuButton:hover,
+#menuButton:focus-visible {
+    background-color: #69306d;
+    border-color: #f2d7ee;
+    outline: 2px solid #f2d7ee;
+    outline-offset: 2px;
+}
+
+#assignmentNav {
+    background-color: #0e103d;
+    border: 2px solid #a5668b;
+    border-top: none;
+    border-radius: 0;
+    box-shadow: none;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, opacity 0.3s ease, visibility 0s linear 0.35s;
+    visibility: hidden;
+}
+
+#assignmentNav.open {
+    max-height: 500px;
+    opacity: 1;
+    transition: max-height 0.35s ease, opacity 0.3s ease, visibility 0s;
+    visibility: visible;
+}
+
+#assignmentNav a {
+    border-bottom: 1px solid #69306d;
+    color: #f2d7ee;
+    display: block;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    padding: 11px 16px;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+#assignmentNav a:last-child {
+    border-bottom: none;
+}
+
+#assignmentNav a:hover,
+#assignmentNav a:focus-visible {
+    background-color: #69306d;
+    color: #f2d7ee;
+    outline: none;
+}
+
+#assignmentNav a[aria-current="page"] {
+    background-color: #a5668b;
+    color: #0e103d;
+    font-weight: bold;
+}
+
+/* Site Navigation Bar (Header links connecting the pages) */
+#siteNav {
+    background-color: #0e103d;
+    border: 1px solid #69306d;
+    border-radius: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 18px auto 0 auto;
+    max-width: 650px;
+    padding: 8px 14px;
+}
+
+#siteNav a {
+    color: #f2d7ee;
+    font-family: "DM Sans", sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 0.03em;
+    padding: 6px 14px;
+    text-decoration: none;
+    border-radius: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#siteNav a:hover,
+#siteNav a:focus-visible {
+    background-color: #69306d;
+    color: #f2d7ee;
+}
+
+#siteNav a:focus-visible {
+    outline: 2px solid #f2d7ee;
+    outline-offset: 2px;
+}
+
+#siteNav a.active {
+    background-color: #69306d;
+    color: #f2d7ee;
+}
+
+.author-showcase-label {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.author-showcase-select {
+    appearance: none;
+    background-color: transparent;
+    background-image:
+        linear-gradient(45deg, transparent 50%, currentColor 50%),
+        linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+        calc(100% - 13px) 50%,
+        calc(100% - 8px) 50%;
+    background-repeat: no-repeat;
+    background-size: 5px 5px;
+    border: 0;
+    border-radius: 0;
+    color: #d3bcc0;
+    cursor: pointer;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.83rem;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    max-width: 100%;
+    padding: 7px 26px 7px 12px;
+    text-transform: uppercase;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.author-showcase-select:hover,
+.author-showcase-label:focus-within .author-showcase-select {
+    background-color: #69306d;
+    color: #f2d7ee;
+}
+
+.author-showcase-select:focus-visible {
+    outline: 2px solid #f2d7ee;
+    outline-offset: 1px;
+}
+
+.author-showcase-select option {
+    background-color: #0e103d;
+    color: #f2d7ee;
+    font-size: 0.9rem;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+#assignmentNav .author-showcase-label {
+    display: flex;
+    border-bottom: 1px solid #69306d;
+    padding: 0;
+}
+
+#assignmentNav .author-showcase-select {
+    flex: 1;
+    width: 100%;
+    color: #f2d7ee;
+    font-size: 13px;
+    letter-spacing: normal;
+    padding: 11px 30px 11px 16px;
+    text-transform: none;
+}
+
+#assignmentNav .author-showcase-select:hover,
+#assignmentNav .author-showcase-label:focus-within .author-showcase-select {
+    background-color: #69306d;
+}
+
+.visually-hidden {
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+/* Breadcrumb Navigation */
+.breadcrumb {
+    color: #69306d;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    margin: 0 0 16px 0;
+    text-align: left;
+}
+
+.breadcrumb a {
+    color: #69306d;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover,
+.breadcrumb a:focus {
+    text-decoration: underline;
+    color: #0e103d;
+}
+
+/* Responsive adjustment for menuContainer */
+@media (max-width: 760px) {
+    #menuContainer {
+        left: 12px;
+        right: 12px;
+        top: 12px;
+        width: auto;
+    }
+}

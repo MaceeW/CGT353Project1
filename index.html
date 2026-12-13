@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book Carousel</title>
+    <link rel="stylesheet" href="css/navigation.css" media="screen">
+    <link rel="stylesheet" href="css/fixed.css" media="screen">
+    <link rel="stylesheet" href="css/styles.css" media="screen">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            var menuButton = $("#menuButton");
+            var assignmentNav = $("#assignmentNav");
+
+            menuButton.on("click", function(){
+                var isExpanded = menuButton.attr("aria-expanded") === "true";
+                assignmentNav.toggleClass("open", !isExpanded);
+                menuButton.attr("aria-expanded", String(!isExpanded));
+                assignmentNav.attr("aria-hidden", String(isExpanded));
+            });
+
+            $(document).on("keydown", function(event){
+                if (event.key === "Escape" && menuButton.attr("aria-expanded") === "true") {
+                    assignmentNav.removeClass("open");
+                    menuButton.attr("aria-expanded", "false");
+                    assignmentNav.attr("aria-hidden", "true");
+                    menuButton.trigger("focus");
+                }
+            });
+
+            $(document).on("click", function(event){
+                if (!$(event.target).closest("#menuContainer").length &&
+                    menuButton.attr("aria-expanded") === "true") {
+                    assignmentNav.removeClass("open");
+                    menuButton.attr("aria-expanded", "false");
+                    assignmentNav.attr("aria-hidden", "true");
+                }
+            });
+        });
+    </script>
+    <script src="js/fixed.js" defer></script>
+    <script src="js/slider-interaction.js" defer></script>
+    <script src="js/book-carousel.js" defer></script>
+    <script src="js/showcase-navigation.js" defer></script>
+</head>
+
+<body>
+    <div id="menuContainer">
+        <button type="button" id="menuButton" aria-expanded="false" aria-controls="assignmentNav">
+            Assignment Menu
+        </button>
+        <nav id="assignmentNav" aria-label="Assignment Pages" aria-hidden="true">
+            <a href="index.html" aria-current="page">Book Carousel</a>
+            <a href="bookshelf.html">Bookshelf</a>
+            <label class="author-showcase-label">
+                <span class="visually-hidden">Choose an author showcase</span>
+                <select class="author-showcase-select" aria-label="Choose an author showcase">
+                    <option value="">Author Showcases</option>
+                    <option value="1">Brandon Sanderson</option>
+                    <option value="2">Samantha Shannon</option>
+                    <option value="3">J. R. R. Tolkien</option>
+                    <option value="4">Frank Herbert</option>
+                    <option value="5">Emily St. John Mandel</option>
+                    <option value="6">Oscar Wilde</option>
+                    <option value="7">Charlotte Brontë</option>
+                    <option value="8">Katherine Arden</option>
+                    <option value="9">Patrick Rothfuss</option>
+                    <option value="10">Dan Simmons</option>
+                </select>
+            </label>
+            <a href="readme.html">Read Me</a>
+        </nav>
+    </div>
+
+    <div id="contact" tabindex="0" role="button" aria-expanded="false" aria-controls="contactForm" aria-label="Toggle About The Shop and Bookshop Inquiry Desk">
+        <span>About The Shop</span>
+    </div>
+    <div id="contactForm" aria-label="About the shop and curator contact details">
+        <div id="contactClose" role="button" tabindex="0" aria-label="Close About The Shop drawer">X</div>
+        <div id="contactAddress">
+            <strong>Dog-Ears Bookshop</strong>
+            Curator: Macee Weisenburger<br>
+            Email: meweisen@purdue.edu<br>
+            Desk: (765) 494-4600<br>&nbsp;<br>
+            Purdue University, West Lafayette, IN 47907<br>&nbsp;<br>
+            <small>Select a book cover to find and focus its entry on the bookshelf.</small>
+        </div>
+    </div>
+
+    <div id="page">
+        <header>
+            <h1>Dog-Ears Bookshop</h1>
+            <nav id="siteNav" aria-label="Main Bookshop Navigation">
+                <a href="index.html" class="active">Book Carousel</a>
+                <a href="bookshelf.html">Bookshelf</a>
+                <label class="author-showcase-label">
+                    <span class="visually-hidden">Choose an author showcase</span>
+                    <select class="author-showcase-select" aria-label="Choose an author showcase">
+                        <option value="">Author Showcases</option>
+                        <option value="1">Brandon Sanderson</option>
+                        <option value="2">Samantha Shannon</option>
+                        <option value="3">J. R. R. Tolkien</option>
+                        <option value="4">Frank Herbert</option>
+                        <option value="5">Emily St. John Mandel</option>
+                        <option value="6">Oscar Wilde</option>
+                        <option value="7">Charlotte Brontë</option>
+                        <option value="8">Katherine Arden</option>
+                        <option value="9">Patrick Rothfuss</option>
+                        <option value="10">Dan Simmons</option>
+                    </select>
+                </label>
+                <a href="readme.html">Read Me</a>
+            </nav>
+        </header>
+
+        <main id="mainContent">
+            <section id="bookCarouselSection" aria-labelledby="bookCarouselHeading">
+                <div class="book-carousel-intro">
+                    <h2 id="bookCarouselHeading">Browse the collection</h2>
+                    <p>Select a cover to find and focus its book on the bookshelf.</p>
+                </div>
+                <div id="bookCarousel" class="book-carousel" role="region" aria-roledescription="carousel"
+                     aria-label="Featured books" tabindex="0">
+                    <div class="book-carousel-window">
+                        <div class="book-carousel-track">
+                            <a class="book-carousel-slide" href="bookshelf.html#th1" aria-label="Find The Way of Kings on the bookshelf">
+                                <img src="images/BrandonSanderson/slide1.jpg" alt="The Way of Kings by Brandon Sanderson">
+                                <span class="book-carousel-caption">The Way of Kings <span>Brandon Sanderson</span></span>
+                            </a>
+                            <a class="book-carousel-slide" href="bookshelf.html#th2" aria-label="Find The Priory of the Orange Tree on the bookshelf">
+                                <img src="images/SamanthaShannon/slide2.jpg" alt="The Priory of the Orange Tree by Samantha Shannon">
+                                <span class="book-carousel-caption">The Priory of the Orange Tree <span>Samantha Shannon</span></span>
+                            </a>
+                            <a class="book-carousel-slide" href="bookshelf.html#th3" aria-label="Find The Fellowship of the Ring on the bookshelf">
+                                <img src="images/J.R.R.Tolkien/slide3.jpg" alt="The Fellowship of the Ring by J. R. R. Tolkien">
+                                <span class="book-carousel-caption">The Fellowship of the Ring <span>J. R. R. Tolkien</span></span>
+                            </a>
+                            <a class="book-carousel-slide" href="bookshelf.html#th4" aria-label="Find Dune on the bookshelf">
+                                <img src="images/FrankHerbert/slide4.jpg" alt="Dune by Frank Herbert">
+                                <span class="book-carousel-caption">Dune <span>Frank Herbert</span></span>
+                            </a>
+                            <a class="book-carousel-slide" href="bookshelf.html#th5" aria-label="Find Station Eleven on the bookshelf">
+                                <img src="images/EmilySt.John/slide5.jpg" alt="Station Eleven by Emily St. John Mandel">
+                                <span class="book-carousel-caption">Station Eleven <span>Emily St. John Mandel</span></span>
+                            </a>
+                            <a class="book-carousel-slide" href="bookshelf.html#th6" aria-label="Find The Picture of Dorian Gray on the bookshelf">
+                                <img src="images/OscarWilde/slide6.jpg" alt="The Picture of Dorian Gray by Oscar Wilde">
+                                <span class="book-carousel-caption">The Picture of Dorian Gray <span>Oscar Wilde</span></span>
+                            </a>
+                            <a class="book-carousel-slide" href="bookshelf.html#th7" aria-label="Find Jane Eyre on the bookshelf">
+                                <img src="images/CharlotteBrontë/slide7.jpg" alt="Jane Eyre by Charlotte Brontë">
+                                <span class="book-carousel-caption">Jane Eyre <span>Charlotte Brontë</span></span>
+                            </a>
+                            <a class="book-carousel-slide" href="bookshelf.html#th8" aria-label="Find The Bear and the Nightingale on the bookshelf">
+                                <img src="images/KatherineArden/slide8.jpg" alt="The Bear and the Nightingale by Katherine Arden">
+                                <span class="book-carousel-caption">The Bear and the Nightingale <span>Katherine Arden</span></span>
+                            </a>
+                            <a class="book-carousel-slide" href="bookshelf.html#th9" aria-label="Find The Name of the Wind on the bookshelf">
+                                <img src="images/PatrickRothfuss/slide9.jpg" alt="The Name of the Wind by Patrick Rothfuss">
+                                <span class="book-carousel-caption">The Name of the Wind <span>Patrick Rothfuss</span></span>
+                            </a>
+                            <a class="book-carousel-slide" href="bookshelf.html#th10" aria-label="Find Hyperion on the bookshelf">
+                                <img src="images/DanSimmons/slide10.jpg" alt="Hyperion by Dan Simmons">
+                                <span class="book-carousel-caption">Hyperion <span>Dan Simmons</span></span>
+                            </a>
+                        </div>
+                        <button class="book-carousel-control book-carousel-previous" type="button" aria-label="Previous book">&#10094;</button>
+                        <button class="book-carousel-control book-carousel-next" type="button" aria-label="Next book">&#10095;</button>
+                    </div>
+                    <div class="book-carousel-navigation" aria-label="Choose a book">
+                        <button type="button" aria-label="Show book 1: The Way of Kings" aria-current="true"></button>
+                        <button type="button" aria-label="Show book 2: The Priory of the Orange Tree"></button>
+                        <button type="button" aria-label="Show book 3: The Fellowship of the Ring"></button>
+                        <button type="button" aria-label="Show book 4: Dune"></button>
+                        <button type="button" aria-label="Show book 5: Station Eleven"></button>
+                        <button type="button" aria-label="Show book 6: The Picture of Dorian Gray"></button>
+                        <button type="button" aria-label="Show book 7: Jane Eyre"></button>
+                        <button type="button" aria-label="Show book 8: The Bear and the Nightingale"></button>
+                        <button type="button" aria-label="Show book 9: The Name of the Wind"></button>
+                        <button type="button" aria-label="Show book 10: Hyperion"></button>
+                    </div>
+                    <p class="book-carousel-status" aria-live="polite">Book 1 of 10</p>
+                </div>
+            </section>
+        </main>
+    </div>
+    <div id="promoShade" class="promo-shade" aria-hidden="true"></div>
+    <section id="promoBanner" role="dialog" aria-modal="true" aria-labelledby="promoTitle" aria-describedby="promoDescription">
+        <p class="eyebrow">Dog-Ears Bookshop</p>
+        <h2 id="promoTitle">New additions.</h2>
+        <p id="promoDescription">Ten books. Find your next favorite.</p>
+        <button type="button" id="closeAd" aria-label="Dismiss bookshop announcement">Dismiss</button>
+    </section>
+</body>
+</html>

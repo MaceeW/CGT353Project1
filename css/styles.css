@@ -1,0 +1,1382 @@
+@charset "utf-8";
+/* ==========================================================================
+   styles.css
+   Main Stylesheet for Dog-Ears Bookshop (Project 1)
+   Combines and adapts coding patterns from Assign03, Assign04, Assign05, & Assign06.
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    overflow-x: clip;
+}
+
+body {
+    background-color: #eee7d7;
+    background-image: radial-gradient(#dfd4be 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: #2b231d;
+    font-family: Georgia, 'Times New Roman', serif;
+    margin: 0;
+    padding: 24px 20px 60px 20px;
+    line-height: 1.6;
+    overflow-x: clip;
+}
+
+#page {
+    margin: 0 auto;
+    max-width: none;
+    position: relative;
+    width: 100%;
+}
+
+/* ==========================================================================
+   Header Section (Adapted from Assign05 / Assign06)
+   ========================================================================== */
+header {
+    background-color: #2b231d;
+    border-bottom: 5px solid #c8a669;
+    border-radius: 10px 10px 0 0;
+    box-shadow: none;
+    color: #f7f3ec;
+    padding: 75px 25px 30px 25px;
+    text-align: center;
+}
+
+header h1 {
+    color: #eeddc2;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    letter-spacing: 0.04em;
+    margin: 0 0 8px 0;
+    text-shadow: none;
+}
+
+header p.tagline {
+    color: #d1bda2;
+    font-style: italic;
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    margin: 0 auto 12px auto;
+    max-width: 700px;
+}
+
+/* ==========================================================================
+   Main Content Area
+   ========================================================================== */
+#mainContent {
+    background-color: #ffffff;
+    border: 1px solid #d5c8b2;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    box-shadow: none;
+    padding: 35px 28px 50px 28px;
+}
+
+.intro-section {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.intro-section h2 {
+    color: #3b2c22;
+    font-size: 1.7rem;
+    margin: 0 0 8px 0;
+}
+
+.intro-section p {
+    color: #5d4a3e;
+    margin: 0 auto;
+    max-width: 720px;
+    font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   Category Controls / Shelf Filter (Assign03 Part 2 & 3 style)
+   ========================================================================== */
+#categoryControls {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 0 auto 24px auto;
+    max-width: 900px;
+}
+
+.filter-btn {
+    background-color: #f3ece0;
+    border: 1px solid #c8a669;
+    border-radius: 4px;
+    color: #3b2c22;
+    cursor: pointer;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 8px 14px;
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn:focus-visible {
+    background-color: #c8a669;
+    color: #1e1713;
+    outline: 2px solid #000000;
+    outline-offset: 1px;
+}
+
+.filter-btn.active {
+    background-color: #3b2c22;
+    border-color: #3b2c22;
+    color: #f7f3ec;
+}
+
+#shelfStatus {
+    color: #6d5b4d;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-style: italic;
+    margin-left: 10px;
+}
+
+/* ==========================================================================
+   Digital Bookshelf: CSS Grid & Hover Display (Assign03 hoverGrid.html)
+   Contains ten curated category volumes.
+   ========================================================================== */
+#wrapper {
+    background-color: #e5dac6;
+    background-image: linear-gradient(to bottom, #d8cbaf 0%, #ede4d3 8%, #e0d1b8 100%);
+    border: 2px solid #bba88e;
+    border-radius: 12px;
+    box-shadow: none;
+    display: grid;
+    gap: 28px;
+    grid-template-columns: repeat(3, minmax(200px, 1fr));
+    margin: 0 auto;
+    max-width: 900px;
+    padding: 35px 25px;
+}
+
+/* Book cover container */
+#wrapper > div {
+    aspect-ratio: 3 / 4;
+    background-color: #2b231d;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border: 2px solid #5a4537;
+    border-radius: 8px;
+    box-shadow: none;
+    cursor: pointer;
+    min-width: 0;
+    outline: none;
+    position: relative;
+    overflow: hidden;
+    transition: opacity 300ms ease, border-color 0.3s ease;
+}
+
+/* Keyboard focus state (Assign03) */
+#wrapper > div:focus {
+    box-shadow: none;
+    outline: 3px solid #000000;
+    outline-offset: 3px;
+    transform: none;
+}
+
+/* Keep cover hover states flat and aligned with the shop palette. */
+#wrapper > div:hover,
+#wrapper > div.hovered {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--berry);
+}
+
+/* Book covers shown on the digital bookshelf */
+#th1 { background-image: url('../images/BrandonSanderson/Book1.jpg'); }
+#th2 { background-image: url('../images/SamanthaShannon/Book2.jpg'); }
+#th3 { background-image: url('../images/J.R.R.Tolkien/Book3.jpg'); }
+#th4 { background-image: url('../images/FrankHerbert/Book4.jpg'); }
+#th5 { background-image: url('../images/EmilySt.John/Book5.jpg'); }
+#th6 { background-image: url('../images/OscarWilde/Book6.jpg'); }
+#th7 { background-image: url('../images/CharlotteBront%C3%AB/Book7.jpg'); background-image: url('../images/CharlotteBrontë/Book7.jpg'); }
+#th8 { background-image: url('../images/KatherineArden/Book8.jpg'); }
+#th9 { background-image: url('../images/PatrickRothfuss/Book9.jpg'); }
+#th10 { background-image: url('../images/DanSimmons/Book10.jpg'); }
+
+/* Expose Synopsis Card Overlay on Hover / Focus */
+.synopsis-card {
+    background-color: rgba(30, 23, 19, 0.94);
+    bottom: 0;
+    color: #f7f3ec;
+    left: 0;
+    opacity: 0;
+    padding: 14px;
+    position: absolute;
+    right: 0;
+    transform: translateY(100%);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    text-align: left;
+}
+
+#wrapper > div:hover .synopsis-card,
+#wrapper > div.hovered .synopsis-card,
+#wrapper > div:focus .synopsis-card {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.synopsis-card h4 {
+    color: #eeddc2;
+    font-size: 15px;
+    margin: 0 0 4px 0;
+    line-height: 1.3;
+}
+
+.synopsis-card .genre-tag {
+    color: #c8a669;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    margin: 0 0 6px 0;
+    text-transform: uppercase;
+}
+
+.synopsis-card .book-author {
+    color: var(--rose-paper);
+    font-size: 0.7rem;
+    line-height: 1.35;
+    margin: 0 0 6px;
+}
+
+.synopsis-card .quote {
+    color: #d1bda2;
+    font-size: 12px;
+    font-style: italic;
+    line-height: 1.4;
+    margin: 0 0 8px 0;
+}
+
+.synopsis-card .click-hint,
+.synopsis-card .showinshowcase {
+    background-color: #c8a669;
+    border-radius: 3px;
+    color: #1e1713;
+    display: inline-block;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 5px 10px;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 6px;
+    transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.synopsis-card .click-hint:hover,
+.synopsis-card .click-hint:focus-visible,
+.synopsis-card .showinshowcase:hover,
+.synopsis-card .showinshowcase:focus-visible {
+    background-color: #f7e6c4;
+    color: #000000;
+    outline: 2px solid #ffffff;
+    outline-offset: 1px;
+    transform: translateY(-2px);
+}
+
+/* Author Showcase Switcher Bar (showcase.html) */
+#authorTabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 0 auto 24px auto;
+    max-width: 900px;
+    padding: 12px 14px;
+    background-color: #faf7f2;
+    border: 1px solid #dfd4be;
+    border-radius: 6px;
+}
+
+.author-tab {
+    background: transparent;
+    border: 1px solid var(--berry, #c8a669);
+    border-radius: 4px;
+    color: var(--ink, #2b231d);
+    cursor: pointer;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.author-tab:hover,
+.author-tab:focus-visible {
+    background: var(--rose-paper, #f7e6c4);
+    color: var(--ink, #000000);
+    outline: 2px solid var(--plum, #3b2c22);
+    outline-offset: 2px;
+    transform: translateY(-2px);
+}
+
+.author-tab.active {
+    background: var(--plum, #3b2c22);
+    border-color: var(--plum, #3b2c22);
+    color: var(--paper, #f7f3ec);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.breadcrumb {
+    color: #6d5b4d;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    margin: 0 0 16px 0;
+    text-align: left;
+}
+
+.breadcrumb a {
+    color: #8c5d33;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover,
+.breadcrumb a:focus {
+    text-decoration: underline;
+    color: #1e1713;
+}
+
+.return-shelf-btn {
+    display: inline-block;
+    background-color: var(--plum, #3b2c22);
+    color: var(--paper, #eeddc2);
+    padding: 10px 22px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    font-size: 13px;
+    transition: background-color 160ms ease, transform 160ms ease;
+    margin-top: 14px;
+}
+
+.return-shelf-btn:hover,
+.return-shelf-btn:focus-visible {
+    background-color: #5c4433;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Image Slider Styles (Assign05 index.html / styles.css)
+   Contains eight book showcase slides.
+   ========================================================================== */
+.container {
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+    max-width: 650px;
+    outline: none;
+    position: relative;
+    width: 100%;
+}
+
+.container:focus-visible {
+    outline: 4px solid #c8a669;
+    outline-offset: 5px;
+}
+
+.slider_window {
+    background-color: #181310;
+    border: 8px solid #3b2c22;
+    border-radius: 8px;
+    box-shadow: none;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    order: 1;
+}
+
+.image_wrapper {
+    display: flex;
+    transition: transform 300ms ease;
+    width: 100%;
+}
+
+.image_wrapper img {
+    aspect-ratio: 2560 / 1600;
+    display: block;
+    flex: 0 0 100%;
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+}
+
+.image_wrapper img.book-cover-slide {
+    object-fit: contain;
+}
+
+/* Previous & Next Navigation Buttons (Assign05) */
+.prev,
+.next {
+    background-color: rgba(30, 23, 19, 0.75);
+    border: 2px solid rgba(200, 166, 105, 0.85);
+    border-radius: 50%;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 24px;
+    height: 48px;
+    position: absolute;
+    top: 50%;
+    width: 48px;
+    z-index: 10;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+    transform: translateY(-50%);
+}
+
+.prev { left: 16px; }
+.next { right: 16px; }
+
+.prev:hover,
+.next:hover,
+.prev:focus-visible,
+.next:focus-visible {
+    background-color: #c8a669;
+    color: #1e1713;
+    outline: 3px solid #000000;
+    outline-offset: 2px;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* Captions and Status */
+#imageCaption {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: bold;
+    color: #2b231d;
+    margin: 18px auto 6px auto;
+    max-width: none;
+    text-align: center;
+    min-height: 45px;
+}
+
+#slideStatus {
+    color: #6d5b4d;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    margin: 0;
+    text-align: center;
+}
+
+/* Thumbnail Dot Navigation (Assign05) */
+ul.nav {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    list-style: none;
+    margin: 16px auto 0;
+    padding: 0;
+    position: relative;
+    width: max-content;
+    order: 2;
+}
+
+#slideStatus {
+    order: 3;
+}
+
+#imageCaption {
+    order: 4;
+}
+
+ul.nav > li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+button.thumbnav {
+    background-color: #8c7762;
+    border: 2px solid #4a382c;
+    border-radius: 50%;
+    color: transparent;
+    cursor: pointer;
+    height: 18px;
+    overflow: hidden;
+    padding: 0;
+    width: 18px;
+    transition: all 0.2s ease;
+}
+
+button.thumbnav span {
+    left: -9999px;
+    position: absolute;
+}
+
+button.thumbnav:hover,
+button.thumbnav:focus-visible {
+    background-color: #c8a669;
+    border-color: #1e1713;
+    outline: 3px solid #c8a669;
+    outline-offset: 3px;
+}
+
+ul.nav li.selected button.thumbnav {
+    background-color: #3b2c22;
+    border-color: #c8a669;
+    transform: scale(1.3);
+}
+
+/* Thumbnail Hover Preview Tooltip (Assign05) */
+li.preview {
+    bottom: 35px;
+    height: 95px;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    transition: opacity 150ms ease;
+    visibility: hidden;
+    width: 85px;
+    z-index: 20;
+}
+
+li.preview.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.preview_wrapper {
+    background-color: #ffffff;
+    border: 4px solid #3b2c22;
+    border-radius: 4px;
+    box-shadow: none;
+    height: 85px;
+    width: 85px;
+    overflow: hidden;
+}
+
+.preview_wrapper img {
+    display: block;
+    height: 77px;
+    object-fit: cover;
+    width: 77px;
+}
+
+li.preview .triangle {
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 9px solid #3b2c22;
+    bottom: 1px;
+    height: 0;
+    left: 34px;
+    position: absolute;
+    width: 0;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+footer {
+    border-top: 1px solid #d5c8b2;
+    color: #6d5b4d;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    margin-top: 35px;
+    padding-top: 20px;
+    text-align: center;
+}
+
+/* Dog-Ears Bookshop editorial palette and storefront */
+:root {
+    --paper: #f2d7ee;
+    --rose-paper: #d3bcc0;
+    --berry: #a5668b;
+    --plum: #69306d;
+    --ink: #0e103d;
+}
+
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+    line-height: 1.65;
+    padding: 24px 20px 60px;
+}
+
+#page {
+    max-width: none;
+}
+
+header {
+    background: var(--ink);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    color: var(--paper);
+    padding: 92px 42px 28px;
+    text-align: left;
+}
+
+header h1 {
+    color: var(--paper);
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: clamp(3rem, 8vw, 6.25rem);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+    margin: 0 0 14px;
+    text-shadow: none;
+}
+
+header p.tagline {
+    color: var(--rose-paper);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-style: normal;
+    margin: 0 0 26px;
+    max-width: 560px;
+}
+
+#siteNav {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    justify-content: flex-start;
+    margin: 0;
+    max-width: none;
+    padding: 12px 0 0;
+}
+
+#siteNav a {
+    border-radius: 0;
+    color: var(--rose-paper);
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.83rem;
+    letter-spacing: 0.08em;
+    padding: 7px 12px;
+    text-transform: uppercase;
+}
+
+#siteNav a:hover,
+#siteNav a:focus-visible,
+#siteNav a.active {
+    background: var(--plum);
+    color: var(--paper);
+    text-decoration: none;
+}
+
+#siteNav a:focus-visible {
+    outline: 2px solid var(--paper);
+    outline-offset: 2px;
+}
+
+#mainContent {
+    background: var(--paper);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 34px 42px 42px;
+}
+
+#promoBanner {
+    background: var(--rose-paper);
+    border: 1px solid var(--berry);
+    border-radius: 0;
+    box-shadow: none;
+    color: var(--paper);
+    left: 50%;
+    margin: 0;
+    max-width: 560px;
+    padding: 42px;
+    position: fixed;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100% - 40px);
+    z-index: 1201;
+}
+
+#promoBanner strong {
+    color: var(--plum);
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+#promoBanner h2 {
+    color: var(--paper);
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    font-weight: 400;
+    line-height: 1;
+    margin: 0 0 14px;
+}
+
+#promoBanner > p:not(.eyebrow) {
+    color: var(--rose-paper);
+    margin: 0 0 24px;
+}
+
+#closeAd {
+    background: var(--plum);
+    border-radius: 0;
+    color: var(--paper);
+    cursor: pointer;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 12px 16px;
+    text-transform: uppercase;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+#closeAd:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+#closeAd:focus-visible {
+    outline: 2px solid var(--paper);
+    outline-offset: 3px;
+}
+
+.intro-section {
+    margin: 0 0 30px;
+    max-width: none;
+    padding: 0 0 4px;
+    text-align: left;
+}
+
+.intro-section h2,
+.showcase-callout h3 {
+    color: var(--ink);
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: clamp(2.1rem, 5vw, 3.65rem);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    margin: 0 0 12px;
+}
+
+.intro-section p {
+    color: var(--plum);
+    font-size: 1rem;
+    margin: 0;
+    max-width: none;
+}
+
+.showcase-intro {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 650px;
+    text-align: center;
+}
+
+#categoryControls {
+    border-top: 1px solid var(--rose-paper);
+    gap: 8px;
+    justify-content: flex-start;
+    margin: 0 0 22px;
+    max-width: none;
+    padding-top: 14px;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 1px solid var(--berry);
+    border-radius: 0;
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    padding: 8px 12px;
+    transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.filter-btn:hover,
+.filter-btn:focus-visible {
+    background: var(--rose-paper);
+    color: var(--ink);
+    outline: 2px solid var(--plum);
+    outline-offset: 2px;
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    background: var(--plum);
+    border-color: var(--plum);
+    color: var(--paper);
+}
+
+#shelfStatus {
+    color: var(--plum);
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.75rem;
+    font-style: normal;
+}
+
+#wrapper {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    gap: 18px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: 0 auto;
+    max-width: none;
+    padding: 8px 0 0;
+}
+
+#wrapper > div {
+    aspect-ratio: 3 / 4;
+    background-color: var(--plum);
+    border: 1px solid var(--plum);
+    border-radius: 0;
+    box-shadow: none;
+    grid-column: auto;
+    transition: border-color 0.3s ease;
+}
+
+#wrapper > div:focus {
+    box-shadow: none;
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+}
+
+#wrapper > div:hover,
+#wrapper > div.hovered {
+    border-color: var(--plum);
+    box-shadow: none;
+    transform: none;
+}
+
+.synopsis-card {
+    background: rgba(14, 16, 61, 0.94);
+    color: var(--paper);
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 14px;
+}
+
+.synopsis-card h4 {
+    color: var(--paper);
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    margin: 0 0 12px;
+}
+
+.synopsis-card .book-description {
+    color: var(--paper);
+    font-size: 0.72rem;
+    line-height: 1.45;
+    margin: 0 0 12px;
+    white-space: pre-line;
+}
+
+.synopsis-card .click-hint {
+    background: var(--berry);
+    border-radius: 0;
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 5px 8px;
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.synopsis-card .click-hint:hover,
+.synopsis-card .click-hint:focus-visible {
+    background: var(--paper);
+    color: var(--ink);
+    outline: 2px solid var(--berry);
+    outline-offset: 2px;
+}
+
+.showcase-callout {
+    border-bottom: 1px solid var(--rose-paper);
+    border-top: 1px solid var(--rose-paper);
+    margin-top: 58px;
+    padding: 26px 0 30px 8%;
+}
+
+.showcase-callout .eyebrow,
+.eyebrow {
+    color: var(--plum);
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    margin: 0 0 10px;
+    text-transform: uppercase;
+}
+
+.showcase-callout h3 {
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+}
+
+.showcase-callout > p:not(.eyebrow) {
+    color: var(--plum);
+    margin: 0 0 16px;
+    max-width: 620px;
+}
+
+.showcase-callout a {
+    background: var(--plum);
+    color: var(--paper);
+    display: inline-block;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 11px 16px;
+    text-decoration: none;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.showcase-callout a:hover,
+.showcase-callout a:focus-visible {
+    background: var(--ink);
+    outline: 2px solid var(--berry);
+    outline-offset: 3px;
+    transform: translateY(-2px);
+}
+
+.breadcrumb,
+.breadcrumb a,
+footer,
+footer a {
+    color: var(--plum);
+    font-family: "DM Sans", sans-serif;
+}
+
+footer {
+    border-color: var(--rose-paper);
+}
+
+.container:focus-visible {
+    outline-color: var(--berry);
+}
+
+.slider_window {
+    background: var(--ink);
+    border: 8px solid var(--ink);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.prev,
+.next {
+    background: var(--ink);
+    border: 1px solid var(--paper);
+    border-radius: 0;
+    color: var(--paper);
+}
+
+.prev:hover,
+.next:hover,
+.prev:focus-visible,
+.next:focus-visible {
+    background: var(--berry);
+    color: var(--ink);
+    outline-color: var(--paper);
+}
+
+#imageCaption,
+#slideStatus {
+    color: var(--plum);
+    font-family: "DM Sans", sans-serif;
+}
+
+#imageCaption {
+    font-size: 1rem;
+    font-weight: 400;
+    margin: 24px auto 8px;
+    min-height: 0;
+    padding: 4px 0;
+    text-align: left;
+}
+
+#imageCaption h3 {
+    color: var(--ink);
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    font-weight: 400;
+    line-height: 1.1;
+    margin: 0 0 4px;
+}
+
+#imageCaption .caption-author {
+    color: var(--plum);
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+#imageCaption .caption-description {
+    color: var(--ink);
+    margin: 0;
+    white-space: pre-line;
+}
+
+button.thumbnav {
+    background: var(--rose-paper);
+    border-color: var(--plum);
+    border-radius: 0;
+}
+
+button.thumbnav:hover,
+button.thumbnav:focus-visible {
+    background: var(--berry);
+    border-color: var(--ink);
+    outline-color: var(--plum);
+}
+
+ul.nav li.selected button.thumbnav {
+    background: var(--plum);
+    border-color: var(--ink);
+}
+
+.preview_wrapper {
+    border-color: var(--plum);
+    border-radius: 0;
+}
+
+li.preview .triangle {
+    border-top-color: var(--plum);
+}
+
+.readme-section {
+    background: var(--rose-paper);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.readme-section h2 {
+    border-color: var(--berry);
+    color: var(--ink);
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+}
+
+.readme-section p,
+.readme-section li {
+    color: var(--ink);
+}
+
+.readme-section code {
+    background: var(--paper);
+    border-radius: 0;
+    color: var(--plum);
+}
+
+@media (max-width: 900px) {
+    header {
+        padding: 92px 24px 24px;
+    }
+
+    #mainContent {
+        padding: 28px 24px 36px;
+    }
+
+    .intro-section {
+        margin-left: 0;
+    }
+
+    #wrapper {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 700px) {
+    #wrapper {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .showcase-callout {
+        padding-left: 0;
+    }
+
+    #siteNav {
+        justify-content: flex-start;
+        gap: 2px;
+    }
+
+    #siteNav a {
+        font-size: 0.75rem;
+        padding: 7px 9px;
+    }
+
+    .author-showcase-select {
+        max-width: min(100%, 210px);
+    }
+}
+
+footer a {
+    color: #8c5d33;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+footer a:hover,
+footer a:focus {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   Responsive Design Media Queries (Assign03 & Assign06)
+   ========================================================================== */
+@media screen and (max-width: 480px) {
+    body {
+        padding: 10px 8px 40px;
+    }
+
+    header {
+        padding: 85px 16px 20px;
+    }
+
+    #mainContent {
+        padding: 24px 14px 35px;
+    }
+
+    #wrapper {
+        gap: 18px 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .prev,
+    .next {
+        font-size: 20px;
+        height: 40px;
+        width: 40px;
+        top: 50%;
+    }
+    
+    .prev { left: 8px; }
+    .next { right: 8px; }
+
+    .book-carousel-caption {
+        padding: 10px 48px;
+    }
+
+    .book-carousel-control {
+        height: 38px;
+        width: 38px;
+    }
+
+    .book-carousel-previous {
+        left: 8px;
+    }
+
+    .book-carousel-next {
+        right: 8px;
+    }
+
+    #categoryControls {
+        gap: 7px;
+    }
+
+    #shelfStatus {
+        flex-basis: 100%;
+        margin-left: 0;
+    }
+}
+
+/* Prefers-reduced-motion (Assign05) */
+@media (prefers-reduced-motion: reduce) {
+    #assignmentNav,
+    .image_wrapper,
+    li.preview,
+    #wrapper > div,
+    .synopsis-card {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+#bookCarouselSection {
+    margin: 0 auto 42px;
+    max-width: 900px;
+    text-align: center;
+}
+
+.book-carousel-intro {
+    margin-bottom: 20px;
+}
+
+.book-carousel-intro h2 {
+    color: var(--ink);
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    font-weight: 400;
+    margin: 0 0 6px;
+}
+
+.book-carousel-intro p {
+    color: var(--plum);
+    margin: 0 auto;
+    max-width: 650px;
+}
+
+.book-carousel:focus-visible {
+    outline: 3px solid var(--berry);
+    outline-offset: 5px;
+}
+
+.book-carousel-window {
+    background: var(--ink);
+    overflow: hidden;
+    position: relative;
+    touch-action: pan-y;
+}
+
+.book-carousel-track {
+    display: flex;
+    transition: transform 300ms ease;
+    user-select: none;
+}
+
+.book-carousel-slide {
+    color: var(--paper);
+    flex: 0 0 100%;
+    position: relative;
+    text-decoration: none;
+}
+
+.book-carousel-slide img {
+    aspect-ratio: 2560 / 1600;
+    display: block;
+    height: auto;
+    object-fit: cover;
+    user-select: none;
+    width: 100%;
+}
+
+.book-carousel-window,
+.slider_window {
+    cursor: grab;
+    touch-action: pan-y;
+}
+
+.book-carousel-window.is-dragging,
+.slider_window.is-dragging {
+    cursor: grabbing;
+}
+
+.book-carousel-track,
+.image_wrapper {
+    user-select: none;
+}
+
+.image_wrapper img {
+    user-select: none;
+}
+
+.book-carousel-caption {
+    background: rgba(30, 23, 19, 0.88);
+    bottom: 0;
+    color: var(--paper);
+    display: block;
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: clamp(1rem, 2.8vw, 1.65rem);
+    left: 0;
+    padding: 14px 60px;
+    position: absolute;
+    right: 0;
+}
+
+.book-carousel-caption span {
+    display: block;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.75em;
+}
+
+.book-carousel-slide:hover img,
+.book-carousel-slide:focus-visible img {
+    filter: brightness(0.82);
+}
+
+.book-carousel-slide:focus-visible {
+    outline: 4px solid var(--berry);
+    outline-offset: -4px;
+}
+
+.book-carousel-control {
+    background: var(--ink);
+    border: 1px solid var(--paper);
+    color: var(--paper);
+    cursor: pointer;
+    font-size: 1.25rem;
+    height: 44px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+}
+
+.book-carousel-previous {
+    left: 12px;
+}
+
+.book-carousel-next {
+    right: 12px;
+}
+
+.book-carousel-control:hover,
+.book-carousel-control:focus-visible {
+    background: var(--berry);
+    color: var(--ink);
+    outline: 2px solid var(--paper);
+    outline-offset: 2px;
+}
+
+.book-carousel-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 16px auto 8px;
+}
+
+.book-carousel-navigation button {
+    background: var(--rose-paper);
+    border: 1px solid var(--plum);
+    border-radius: 50%;
+    cursor: pointer;
+    height: 14px;
+    padding: 0;
+    width: 14px;
+}
+
+.book-carousel-navigation button[aria-current="true"] {
+    background: var(--plum);
+    outline: 2px solid var(--berry);
+    outline-offset: 2px;
+}
+
+.book-carousel-navigation button:focus-visible {
+    outline: 3px solid var(--berry);
+    outline-offset: 3px;
+}
+
+.book-carousel-status {
+    color: var(--plum);
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .book-carousel-track {
+        transition-duration: 0.01ms;
+    }
+}

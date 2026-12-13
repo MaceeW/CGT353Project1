@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dog-Ears Bookshop</title>
+    <link rel="stylesheet" href="css/navigation.css" media="screen">
+    <link rel="stylesheet" href="css/fixed.css" media="screen">
+    <link rel="stylesheet" href="css/styles.css" media="screen">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</script>
+    <script>
+        $(document).ready(function(){
+            var menuButton = $("#menuButton");
+            var assignmentNav = $("#assignmentNav");
+
+            menuButton.on("click", function(){
+                var isExpanded = menuButton.attr("aria-expanded") === "true";
+
+                if (isExpanded) {
+                    assignmentNav.removeClass("open");
+                    menuButton.attr("aria-expanded", "false");
+                    assignmentNav.attr("aria-hidden", "true");
+                } else {
+                    assignmentNav.addClass("open");
+                    menuButton.attr("aria-expanded", "true");
+                    assignmentNav.attr("aria-hidden", "false");
+                }
+            });
+
+            $(document).on("keydown", function(e){
+                if (e.key === "Escape" && menuButton.attr("aria-expanded") === "true") {
+                    assignmentNav.removeClass("open");
+                    menuButton.attr("aria-expanded", "false");
+                    assignmentNav.attr("aria-hidden", "true");
+                    menuButton.focus();
+                }
+            });
+
+            $(document).on("click", function(e){
+                if (!$(e.target).closest("#menuContainer").length && menuButton.attr("aria-expanded") === "true") {
+                    assignmentNav.removeClass("open");
+                    menuButton.attr("aria-expanded", "false");
+                    assignmentNav.attr("aria-hidden", "true");
+                }
+            });
+        });
+    </script>
+    <script src="js/fixed.js" defer></script>
+    <script src="js/slider-interaction.js" defer></script>
+    <script src="js/bookshelf.js" defer></script>
+    <script src="js/showcase-navigation.js" defer></script>
+</head>
+
+<body>
+    <div id="menuContainer">
+        <button type="button" id="menuButton" aria-expanded="false" aria-controls="assignmentNav">
+            Assignment Menu
+        </button>
+
+        <nav id="assignmentNav" aria-label="Assignment Pages" aria-hidden="true">
+                <a href="index.html">Book Carousel</a>
+                <a href="bookshelf.html" aria-current="page">Bookshelf</a>
+                <label class="author-showcase-label">
+                    <span class="visually-hidden">Choose an author showcase</span>
+                    <select class="author-showcase-select" aria-label="Choose an author showcase">
+                        <option value="">Author Showcases</option>
+                        <option value="1">Brandon Sanderson</option>
+                        <option value="2">Samantha Shannon</option>
+                        <option value="3">J. R. R. Tolkien</option>
+                        <option value="4">Frank Herbert</option>
+                        <option value="5">Emily St. John Mandel</option>
+                        <option value="6">Oscar Wilde</option>
+                        <option value="7">Charlotte Brontë</option>
+                        <option value="8">Katherine Arden</option>
+                        <option value="9">Patrick Rothfuss</option>
+                        <option value="10">Dan Simmons</option>
+                    </select>
+                </label>
+                <a href="readme.html">Read Me</a>
+        </nav>
+    </div>
+    <!-- End Assignment Navigation -->
+
+    <div id="contact" tabindex="0" role="button" aria-expanded="false" aria-controls="contactForm" aria-label="Toggle Reading List and Bookshop Inquiry Desk">
+        <span>About The Shop</span>
+    </div>
+
+    <div id="contactForm" aria-label="Reading list and curator contact details">
+        <div id="contactClose" role="button" tabindex="0" aria-label="Close Reading List drawer">X</div>
+        <div id="contactAddress">
+            <strong>Dog-Ears Bookshop</strong>
+            Curator: Macee Weisenburger<br>
+            Email: meweisen@purdue.edu<br>
+            Desk: (765) 494-4600<br>&nbsp;<br>
+            Purdue University, West Lafayette, IN 47907<br>&nbsp;<br>
+            <small>Click any book on the shelf to explore related editions in the showcase.</small>
+        </div>
+    </div>
+    <!-- End Fixed Slide-Out Drawer -->
+
+    <div id="page">
+
+        <header>
+            <h1>Dog-Ears Bookshop</h1>
+
+            <nav id="siteNav" aria-label="Main Bookshop Navigation">
+                <a href="index.html">Book Carousel</a>
+                <a href="bookshelf.html" class="active">Bookshelf</a>
+                <label class="author-showcase-label">
+                    <span class="visually-hidden">Choose an author showcase</span>
+                    <select class="author-showcase-select" aria-label="Choose an author showcase">
+                        <option value="">Author Showcases</option>
+                        <option value="1">Brandon Sanderson</option>
+                        <option value="2">Samantha Shannon</option>
+                        <option value="3">J. R. R. Tolkien</option>
+                        <option value="4">Frank Herbert</option>
+                        <option value="5">Emily St. John Mandel</option>
+                        <option value="6">Oscar Wilde</option>
+                        <option value="7">Charlotte Brontë</option>
+                        <option value="8">Katherine Arden</option>
+                        <option value="9">Patrick Rothfuss</option>
+                        <option value="10">Dan Simmons</option>
+                    </select>
+                </label>
+                <a href="readme.html">Read Me</a>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <div id="mainContent">
+
+            <!-- Bookshelf Introduction -->
+            <section class="intro-section" aria-labelledby="shelfHeading">
+                <p id="shelfHeading">Ten books from different genres. Choose a book and hover or focus on a book for the details.</p>
+            </section>
+
+            <div id="categoryControls" role="toolbar" aria-label="Filter bookshelf by genre">
+                <button type="button" class="filter-btn active" data-filter="all">All Books (10)</button>
+                <button type="button" class="filter-btn" data-filter="fantasy">High Fantasy (4)</button>
+                <button type="button" class="filter-btn" data-filter="scifi">Dystopian &amp; Sci-Fi (3)</button>
+                <button type="button" class="filter-btn" data-filter="clothbound">Vintage Clothbound (2)</button>
+                <button type="button" class="filter-btn" data-filter="folktale">Folk &amp; Fairy Tales (1)</button>
+                <span id="shelfStatus" aria-live="polite">10 of 10 books displayed</span>
+            </div>
+
+            <main id="wrapper" aria-label="Curated Digital Bookshelf Gallery">
+
+                <!-- High Fantasy -->
+                <div id="th1" class="fantasy" tabindex="0" role="img"
+                     aria-label="The Way of Kings by Brandon Sanderson - High Fantasy"
+                     data-link="showcase.html?item=1">
+                    <div class="synopsis-card">
+                        <h4>The Way of Kings</h4>
+                        <p class="book-author">Brandon Sanderson</p>
+                        <a class="click-hint" href="showcase.html?item=1">Show in Showcase &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- High Fantasy -->
+                <div id="th2" class="fantasy" tabindex="0" role="img"
+                     aria-label="The Priory of the Orange Tree by Samantha Shannon - High Fantasy"
+                     data-link="showcase.html?item=2">
+                    <div class="synopsis-card">
+                        <h4>The Priory of the Orange Tree</h4>
+                        <p class="book-author">Samantha Shannon</p>
+                        <a class="click-hint" href="showcase.html?item=2">Show in Showcase &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- High Fantasy -->
+                <div id="th3" class="fantasy" tabindex="0" role="img"
+                     aria-label="The Fellowship of the Ring by J. R. R. Tolkien - High Fantasy"
+                     data-link="showcase.html?item=3">
+                    <div class="synopsis-card">
+                        <h4>The Fellowship of the Ring</h4>
+                        <p class="book-author">J. R. R. Tolkien</p>
+                        <a class="click-hint" href="showcase.html?item=3">Show in Showcase &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Dystopian & Sci-Fi -->
+                <div id="th4" class="scifi" tabindex="0" role="img"
+                     aria-label="Dune by Frank Herbert - Dystopian and Science Fiction"
+                     data-link="showcase.html?item=4">
+                    <div class="synopsis-card">
+                        <h4>Dune</h4>
+                        <p class="book-author">Frank Herbert</p>
+                        <a class="click-hint" href="showcase.html?item=4">Show in Showcase &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Dystopian & Sci-Fi -->
+                <div id="th5" class="scifi" tabindex="0" role="img"
+                     aria-label="Station Eleven by Emily St. John Mandel - Dystopian and Science Fiction"
+                     data-link="showcase.html?item=5">
+                    <div class="synopsis-card">
+                        <h4>Station Eleven</h4>
+                        <p class="book-author">Emily St. John Mandel</p>
+                        <a class="click-hint" href="showcase.html?item=5">Show in Showcase &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Vintage Clothbound -->
+                <div id="th6" class="clothbound" tabindex="0" role="img"
+                     aria-label="The Picture of Dorian Gray, Penguin Clothbound Classics, by Oscar Wilde"
+                     data-link="showcase.html?item=6">
+                    <div class="synopsis-card">
+                        <h4>The Picture of Dorian Gray</h4>
+                        <p class="book-author">Oscar Wilde &#183; Penguin Clothbound Classics</p>
+                        <a class="click-hint" href="showcase.html?item=6">Show in Showcase &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Vintage Clothbound -->
+                <div id="th7" class="clothbound" tabindex="0" role="img"
+                     aria-label="Jane Eyre, Penguin Clothbound Classics, by Charlotte Brontë"
+                     data-link="showcase.html?item=7">
+                    <div class="synopsis-card">
+                        <h4>Jane Eyre</h4>
+                        <p class="book-author">Charlotte Bront&#235; &#183; Penguin Clothbound Classics</p>
+                        <a class="click-hint" href="showcase.html?item=7">Show in Showcase &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Folk & Fairy Tales -->
+                <div id="th8" class="folktale" tabindex="0" role="img"
+                     aria-label="The Bear and the Nightingale by Katherine Arden - Folk and Fairy Tales"
+                     data-link="showcase.html?item=8">
+                    <div class="synopsis-card">
+                        <h4>The Bear and the Nightingale</h4>
+                        <p class="book-author">Katherine Arden</p>
+                        <a class="click-hint" href="showcase.html?item=8">Show in Showcase &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- High Fantasy -->
+                <div id="th9" class="fantasy" tabindex="0" role="img"
+                     aria-label="The Name of the Wind by Patrick Rothfuss - High Fantasy"
+                     data-link="showcase.html?item=9">
+                    <div class="synopsis-card">
+                        <h4>The Name of the Wind</h4>
+                        <p class="book-author">Patrick Rothfuss</p>
+                        <a class="click-hint" href="showcase.html?item=9">Show in Showcase &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Dystopian & Sci-Fi -->
+                <div id="th10" class="scifi" tabindex="0" role="img"
+                     aria-label="Hyperion by Dan Simmons - Science Fiction"
+                     data-link="showcase.html?item=10">
+                    <div class="synopsis-card">
+                        <h4>Hyperion</h4>
+                        <p class="book-author">Dan Simmons</p>
+                        <a class="click-hint" href="showcase.html?item=10">Show in Showcase &rarr;</a>
+                    </div>
+                </div>
+
+            </main>
+            <!-- End #wrapper -->
+
+        </div>
+        <!-- End #mainContent -->
+
+    </div>
+    <!-- End #page -->
+
+</body>
+</html>
